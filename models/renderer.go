@@ -5,7 +5,7 @@ import (
 	"html/template"
 
 	bfp "github.com/Depado/bfplus"
-	"github.com/alecthomas/chroma/v2/formatters/html"
+	"github.com/alecthomas/chroma/v3/formatters/html"
 	bf "github.com/russross/blackfriday/v2"
 	"github.com/sirupsen/logrus"
 	"github.com/spf13/viper"
@@ -35,7 +35,7 @@ func render(input []byte) []byte {
 		),
 	)
 
-	if GlobCSS == "" && r.Highlighter.Formatter.Classes {
+	if GlobCSS == "" {
 		b := new(bytes.Buffer)
 		if err := r.Highlighter.Formatter.WriteCSS(b, r.Highlighter.Style); err != nil {
 			logrus.WithError(err).Warning("Couldn't write CSS")
